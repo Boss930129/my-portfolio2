@@ -6,49 +6,64 @@ import { Building2, Calendar, MapPin, Sparkles, GraduationCap, RotateCcw } from 
 
 const experiences = [
   {
-    title: "Senior FullStack Engineer",
-    company: "Asseco",
+    title: "AI Application Developer",
+    company: "Neoteric",
     location: "Remote",
-    period: "Mar 2023 – Jun 2025",
-    duration: "2+ years",
+    period: "Jun 2024 – Sep 2025",
+    duration: "~1 yr",
     description:
-      "Building numerous projects in finance, e-store, and medical sectors as a FullStack developer.",
+      "Developed AI-powered applications focused on automation, data processing, and intelligent user interactions. Built and deployed chatbot systems using NLP to streamline customer communication and improve response efficiency.",
     achievements: [
-      "Spearheaded the development of scalable web applications, leading a dynamic team through the entire software development lifecycle",
-      "Proficiently utilized JavaScript frameworks (React, Next.js, Vue.js, Angular) for front-end development",
-      "Collaborated with UI/UX designers and product managers to translate business requirements into technical solutions",
-      "Contributed to open-source projects related to React and Node.js",
+      "Delivered automation and data-processing features end-to-end with measurable impact on workflow efficiency",
+      "Worked across the full stack with Next.js, Node.js, and Python for production-ready applications",
+      "Integrated AI services into existing platforms and contributed to backend architecture and API development",
     ],
-    technologies: ["React", "Next.js", "Vue.js", "Node.js", "TypeScript"],
+    technologies: ["Next.js", "Node.js", "Python", "NLP", "AI Chatbots"],
     color: "from-primary-500 to-cyan-500",
     gradientColors: "rgba(14,165,233,0.5), rgba(6,182,212,0.35)",
   },
   {
-    title: "FullStack Developer",
-    company: "Allegro",
-    location: "Poland",
-    period: "Jan 2021 – Jan 2023",
-    duration: "2 years",
+    title: "Full Stack Engineer (AI Integration)",
+    company: "Develtio",
+    location: "Remote",
+    period: "May 2023 – Feb 2024",
+    duration: "~9 mo",
     description:
-      "Specialized in developing electronic store websites using the MERN Stack.",
+      "Built scalable web applications with integrated AI capabilities, focusing on automation and intelligent data processing. Owned responsive frontends with React and Next.js and backend services with Node.js and Python.",
     achievements: [
-      "Mastered back-end development with Node.js and ExpressJS, creating robust server-side applications",
-      "Played a pivotal role in integrating RESTful services and APIs, enhancing application functionality",
-      "Pioneered the implementation of Agile methodologies, improving project delivery times by 25%",
-      "Mentored junior developers, sharing expertise in JavaScript frameworks and development best practices",
+      "Implemented AI-driven features such as smart search and foundational recommendation systems",
+      "Owned API development, database design, and performance work with PostgreSQL and MongoDB",
+      "Collaborated on production releases and deployment using AWS and Firebase",
     ],
-    technologies: ["MongoDB", "Express.js", "React", "Node.js", "REST APIs"],
+    technologies: ["React", "Next.js", "Node.js", "Python", "PostgreSQL", "MongoDB", "AWS"],
     color: "from-orange-500 to-red-500",
     gradientColors: "rgba(249,115,22,0.5), rgba(239,68,68,0.35)",
+  },
+  {
+    title: "Backend & AI Developer",
+    company: "Appunite",
+    location: "Remote",
+    period: "Jun 2021 – Sep 2022",
+    duration: "~1 yr",
+    description:
+      "Focused on backend development and AI integration for web applications and SaaS. Built scalable APIs with Python and Node.js to power chatbots, automation, and data-processing features.",
+    achievements: [
+      "Shipped high-performance APIs and services integrated with AI-driven product features",
+      "Partnered with frontend and product teams to deliver user-focused, production-quality releases",
+      "Contributed to cloud setup and deployment on AWS for scalable, reliable environments",
+    ],
+    technologies: ["Python", "Node.js", "AWS", "REST APIs", "AI Integration"],
+    color: "from-violet-500 to-purple-500",
+    gradientColors: "rgba(139,92,246,0.5), rgba(168,85,247,0.35)",
   },
 ];
 
 const education = {
-  degree: "Associate's Degree",
+  degree: "Bachelor of Computer Science (BCompSc)",
   field: "Computer Engineering",
-  institution: "Polytechnic College of Kherson",
-  location: "Ukraine",
-  period: "Jun 2013 – May 2017",
+  institution: "Wroclaw University of Technology",
+  location: "Poland",
+  period: "2015 – 2020",
 };
 
 
@@ -268,7 +283,7 @@ export default function Experience() {
             <span className="gradient-text">Journey</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            4+ years of building production-grade applications for leading tech
+            6+ years of building production-grade applications for leading tech
             companies.
           </p>
         </motion.div>

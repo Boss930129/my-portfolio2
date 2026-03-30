@@ -4,35 +4,56 @@ import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
   Mail,
-  Phone,
   MapPin,
   Send,
-  Github,
   MessageSquare,
   CheckCircle,
   Sparkles,
   ArrowRight,
 } from "lucide-react";
 
+/** Telegram brand mark (circle + plane); matches lucide icon usage (size, className). */
+function TelegramIcon({
+  size = 24,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="currentColor"
+      aria-hidden
+    >
+      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+    </svg>
+  );
+}
+
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "tribusnojpavel@gmail.com",
-    href: "mailto:tribusnojpavel@gmail.com",
+    value: "boss930129@gmail.com",
+    href: "mailto:boss930129@gmail.com",
     color: "from-blue-500 to-cyan-500",
   },
   {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 8327798459",
-    href: "tel:+918327798459",
-    color: "from-green-500 to-emerald-500",
+    icon: TelegramIcon,
+    label: "Telegram",
+    value: "@givemechance110",
+    href: "https://t.me/givemechance110",
+    color: "from-sky-500 to-blue-600",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Ukraine (Remote)",
+    value: "Poland",
     href: null,
     color: "from-orange-500 to-red-500",
   },
@@ -40,15 +61,9 @@ const contactInfo = [
 
 const socialLinks = [
   {
-    icon: Github,
-    label: "GitHub",
-    href: "https://github.com/tribusnojpavel-rgb",
-    color: "#ffffff",
-  },
-  {
     icon: Mail,
     label: "Email",
-    href: "mailto:tribusnojpavel@gmail.com",
+    href: "mailto:boss930129@gmail.com",
     color: "#0ea5e9",
   },
 ];
@@ -178,39 +193,7 @@ export default function Contact() {
             </motion.div>
 
             {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="glass-card p-8"
-            >
-              <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-500" />
-                Connect with Me
-              </h3>
-              <div className="flex gap-4">
-                {socialLinks.map((link, index) => (
-                  <motion.a
-                    key={index}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ scale: 1.1, y: -5 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-14 h-14 bg-dark-200 border border-white/10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white hover:border-primary-500/50 transition-all relative group"
-                    aria-label={link.label}
-                  >
-                    <link.icon size={22} />
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-cyan-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
+       
 
             {/* Availability Card */}
             <motion.div

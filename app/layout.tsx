@@ -2,27 +2,32 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pavel Tribusnoi | Senior Full Stack Developer",
+  title: "Adrian Misiak | AI Expert & Full-Stack Developer",
   description:
-    "Senior Full Stack Developer specializing in Next.js, React, TypeScript, and Supabase. Building modern, scalable applications with a focus on performance and clean architecture.",
+    "AI Expert & Full-Stack Developer — AI SaaS, agents, and automation. I help businesses turn ideas into scalable AI-powered products from MVP to production-ready SaaS.",
   keywords: [
     "Full Stack Developer",
+    "AI Developer",
     "React",
     "Next.js",
-    "TypeScript",
-    "Web Developer",
-    "Frontend",
-    "Backend",
+    "Python",
     "Node.js",
-    "Supabase",
+    "AI Agents",
+    "Automation",
+    "Generative AI",
+    "PostgreSQL",
+    "MongoDB",
+    "AWS",
   ],
-  authors: [{ name: "Pavel Tribusnoi" }],
+  authors: [{ name: "Adrian Misiak" }],
   openGraph: {
-    title: "Pavel Tribusnoi | Senior Full Stack Developer",
+    title: "Adrian Misiak | AI Expert & Full-Stack Developer",
+    
     description:
-      "Building modern, scalable full-stack applications with Next.js, React, TypeScript, and Supabase.",
+      "Senior full-stack developer with strong experience in AI systems, automation, and modern web apps. Next.js, React, Python, Node.js, and AI pipelines.",
     type: "website",
   },
+  
 };
 
 export default function RootLayout({
@@ -32,6 +37,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+          {/* <link rel="shortcut icon" href={favicon} /> */}
+          <link rel="shortcut icon" href="/My photo.png" />
+      </head>
       <body className="font-sans">
           {/* Global SVG glow filter for neon gradient borders */}
           <svg width="0" height="0" aria-hidden="true" style={{ position: "fixed" }}>

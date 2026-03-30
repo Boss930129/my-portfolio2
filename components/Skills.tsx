@@ -2,89 +2,71 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { 
-  Code2, 
-  Database, 
-  Cloud, 
-  Server, 
-  Shield, 
-  Plug,
-  Sparkles 
+import {
+  Code2,
+  Database,
+  Cloud,
+  Server,
+  Sparkles,
 } from "lucide-react";
 
 const skillCategories = [
+  {
+    icon: Sparkles,
+    title: "AI & ML",
+    color: "from-violet-500 to-fuchsia-500",
+    glowColor: "#a855f7",
+    skills: [
+      { name: "Artificial Intelligence", level: 94 },
+      { name: "Machine Learning", level: 90 },
+      { name: "Generative AI", level: 93 },
+      { name: "Natural Language Processing", level: 90 },
+      { name: "AI Chatbots", level: 92 },
+      { name: "AI Agent Development", level: 91 },
+    ],
+  },
   {
     icon: Code2,
     title: "Frontend",
     color: "from-blue-500 to-cyan-500",
     glowColor: "#3b82f6",
     skills: [
-      { name: "React", level: 95 },
       { name: "Next.js", level: 95 },
-      { name: "TypeScript", level: 90 },
-      { name: "Tailwind CSS", level: 92 },
-      { name: "Redux/Zustand", level: 85 },
+      { name: "React", level: 95 },
+      { name: "JavaScript", level: 92 },
     ],
   },
   {
     icon: Server,
-    title: "Backend",
+    title: "Backend & APIs",
     color: "from-green-500 to-emerald-500",
     glowColor: "#22c55e",
     skills: [
-      { name: "Node.js", level: 90 },
-      { name: "Express.js", level: 88 },
-      { name: "Supabase", level: 85 },
-      { name: "REST APIs", level: 92 },
-      { name: "GraphQL", level: 80 },
+      { name: "Node.js", level: 92 },
+      { name: "Python", level: 93 },
+      { name: "API Development", level: 92 },
+      { name: "API Integration", level: 91 },
     ],
   },
   {
     icon: Database,
-    title: "Database",
+    title: "Data",
     color: "from-purple-500 to-pink-500",
     glowColor: "#a855f7",
     skills: [
-      { name: "PostgreSQL", level: 88 },
-      { name: "MongoDB", level: 85 },
-      { name: "Firebase", level: 82 },
-      { name: "Prisma", level: 80 },
+      { name: "PostgreSQL", level: 90 },
+      { name: "MongoDB", level: 88 },
     ],
   },
   {
     icon: Cloud,
-    title: "Cloud/DevOps",
+    title: "Cloud & automation",
     color: "from-orange-500 to-yellow-500",
     glowColor: "#f97316",
     skills: [
-      { name: "Docker", level: 80 },
-      { name: "AWS", level: 75 },
-      { name: "Vercel", level: 90 },
-      { name: "GitHub Actions", level: 85 },
-    ],
-  },
-  {
-    icon: Shield,
-    title: "Authentication",
-    color: "from-red-500 to-rose-500",
-    glowColor: "#ef4444",
-    skills: [
-      { name: "JWT", level: 90 },
-      { name: "OAuth2", level: 85 },
-      { name: "NextAuth", level: 88 },
-      { name: "Clerk", level: 82 },
-    ],
-  },
-  {
-    icon: Plug,
-    title: "Integrations",
-    color: "from-indigo-500 to-violet-500",
-    glowColor: "#6366f1",
-    skills: [
-      { name: "Stripe", level: 88 },
-      { name: "PayPal", level: 82 },
-      { name: "Twilio", level: 78 },
-      { name: "SendGrid", level: 80 },
+      { name: "Amazon Web Services", level: 88 },
+      { name: "n8n", level: 85 },
+      { name: "Automation", level: 92 },
     ],
   },
 ];
@@ -233,8 +215,8 @@ export default function Skills() {
             <span className="gradient-text">Arsenal</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            A comprehensive toolkit for building modern, scalable web applications
-            from frontend to backend.
+            AI SaaS, agents, and automation — plus the web stack I use to ship
+            full-stack products from MVP to production.
           </p>
         </motion.div>
 
@@ -264,11 +246,11 @@ export default function Skills() {
                     Additional Expertise
                   </h3>
                   <p className="text-gray-300">
-                    Tools and methodologies I use daily for efficient development
+                    LLM APIs, collaboration practices, and delivery workflows I use alongside the stack above
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3">
-                  {["Git", "Figma", "Agile", "CI/CD", "Testing", "SEO"].map(
+                  {["LLM APIs", "Firebase", "Git", "Agile", "CI/CD", "REST"].map(
                     (skill, index) => (
                       <motion.span
                         key={skill}

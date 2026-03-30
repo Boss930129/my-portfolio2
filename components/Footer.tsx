@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart, ArrowUp, Github, Mail, Code2 } from "lucide-react";
+import { Heart, ArrowUp, Mail, Code2 } from "lucide-react";
 
 const footerLinks = [
   { name: "Home", href: "#home" },
@@ -41,10 +41,10 @@ export default function Footer() {
               className="text-2xl font-bold font-display gradient-text inline-block mb-3"
               whileHover={{ scale: 1.05 }}
             >
-              PT<span className="text-primary-400">.</span>
+              AM<span className="text-primary-400">.</span>
             </motion.a>
             <p className="text-gray-500 text-sm">
-              &copy; {new Date().getFullYear()} Pavel Tribusnoi. All rights reserved.
+              &copy; {new Date().getFullYear()} Adrian Misiak. All rights reserved.
             </p>
           </motion.div>
 
@@ -80,18 +80,7 @@ export default function Footer() {
             className="flex items-center gap-4"
           >
             <motion.a
-              href="https://github.com/tribusnojpavel-rgb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 text-gray-500 hover:text-primary-400 transition-colors"
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              whileTap={{ scale: 0.9 }}
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </motion.a>
-            <motion.a
-              href="mailto:tribusnojpavel@gmail.com"
+              href="mailto:boss930129@gmail.com"
               className="p-2 text-gray-500 hover:text-primary-400 transition-colors"
               whileHover={{ scale: 1.1, rotate: -5 }}
               whileTap={{ scale: 0.9 }}

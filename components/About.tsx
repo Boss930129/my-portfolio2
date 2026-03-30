@@ -2,51 +2,41 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import { Code2, Rocket, Users, Zap, CheckCircle, Terminal, Sparkles } from "lucide-react";
+import { Code2, Rocket, Users, Zap, CheckCircle, Sparkles } from "lucide-react";
 
 const highlights = [
   {
     icon: Code2,
-    title: "Full-Stack Thinking",
-    description: "Not just frontend-only decisions, but holistic architectural solutions",
+    title: "Clean architecture",
+    description: "Codebases structured for clarity, maintainability, and long-term scale",
     color: "from-blue-500 to-cyan-500",
   },
   {
     icon: Rocket,
-    title: "Performance Focus",
-    description: "SEO-optimized, high-performance UIs with measurable improvements",
+    title: "Fast delivery",
+    description: "From MVP validation to production-ready SaaS without sacrificing quality",
     color: "from-orange-500 to-red-500",
   },
   {
     icon: Users,
-    title: "Team Collaboration",
-    description: "Experience with distributed teams, designers, and backend engineers",
+    title: "Clear communication",
+    description: "Predictable updates and alignment with product and stakeholder goals",
     color: "from-green-500 to-emerald-500",
   },
   {
     icon: Zap,
-    title: "Ownership Mindset",
-    description: "Not just task delivery, but genuine care for product success",
+    title: "Real-world usability",
+    description: "Features and systems designed around measurable value for the business",
     color: "from-purple-500 to-pink-500",
   },
 ];
 
 const achievements = [
-  "Built and scaled full-stack Next.js applications with Supabase (Auth, Database, Storage)",
-  "Implemented SEO-optimized, high-performance UIs with measurable load-time improvements",
-  "Integrated headless CMS and APIs into dashboards and SaaS products",
-  "Translated complex Figma designs into production-ready interfaces",
-  "Built and maintained production SaaS & marketing platforms for EU companies",
-];
-
-const codeLines = [
-  { content: 'const developer = {', class: '' },
-  { content: '  name: "Pavel Tribusnoi",', class: '' },
-  { content: '  role: "Senior Full Stack Developer",', class: '' },
-  { content: '  experience: "4+ years",', class: '' },
-  { content: '  focus: ["Performance", "Clean Code", "Scalability"],', class: '' },
-  { content: '  passion: "Building exceptional digital experiences"', class: '' },
-  { content: '};', class: '' },
+  "Text-to-video generation platforms (script -> automated video pipeline)",
+  "AI content generation tools used for marketing and media",
+  "Document processing & data extraction systems",
+  "Chatbot and agent-based automation tools",
+  "Geospatial and mapping platforms",
 ];
 
 function HighlightCard({ highlight, index }: { highlight: typeof highlights[0]; index: number }) {
@@ -84,95 +74,6 @@ function HighlightCard({ highlight, index }: { highlight: typeof highlights[0]; 
       <p className="text-gray-400 text-sm leading-relaxed">
         {highlight.description}
       </p>
-    </motion.div>
-  );
-}
-
-function CodeBlock() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -30 }}
-      animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-      transition={{ duration: 0.6 }}
-      className="relative"
-    >
-      <div className="code-block rounded-xl overflow-hidden">
-        {/* Terminal Header */}
-        <div className="flex items-center gap-2 px-4 py-3 bg-dark-100/50 border-b border-white/5">
-          <div className="flex gap-2">
-            <div className="w-3 h-3 rounded-full bg-red-500" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500" />
-            <div className="w-3 h-3 rounded-full bg-green-500" />
-          </div>
-          <span className="text-xs text-gray-500 ml-2 font-mono flex items-center gap-2">
-            <Terminal size={12} />
-            developer.ts
-          </span>
-        </div>
-        {/* Code Content */}
-        <div className="p-4 font-mono text-sm overflow-x-auto">
-          <pre className="text-gray-300">
-            {codeLines.map((line, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                animate={mounted && isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                transition={{ delay: i * 0.1 }}
-                className="flex"
-              >
-                <span className="text-gray-600 w-6 select-none">{i + 1}</span>
-                <span className="text-gray-300">
-                  {line.content.includes('const') && (
-                    <>
-                      <span className="text-purple-400">const</span>
-                      {line.content.replace('const', '')}
-                    </>
-                  )}
-                  {line.content.includes('name:') && (
-                    <>
-                      {'  '}<span className="text-cyan-400">name</span>{': '}<span className="text-green-400">&quot;Pavel Tribusnoi&quot;</span>,
-                    </>
-                  )}
-                  {line.content.includes('role:') && (
-                    <>
-                      {'  '}<span className="text-cyan-400">role</span>{': '}<span className="text-green-400">&quot;Senior Full Stack Developer&quot;</span>,
-                    </>
-                  )}
-                  {line.content.includes('experience:') && (
-                    <>
-                      {'  '}<span className="text-cyan-400">experience</span>{': '}<span className="text-green-400">&quot;4+ years&quot;</span>,
-                    </>
-                  )}
-                  {line.content.includes('focus:') && (
-                    <>
-                      {'  '}<span className="text-cyan-400">focus</span>{': '}<span className="text-yellow-400">[</span><span className="text-green-400">&quot;Performance&quot;</span>, <span className="text-green-400">&quot;Clean Code&quot;</span>, <span className="text-green-400">&quot;Scalability&quot;</span><span className="text-yellow-400">]</span>,
-                    </>
-                  )}
-                  {line.content.includes('passion:') && (
-                    <>
-                      {'  '}<span className="text-cyan-400">passion</span>{': '}<span className="text-green-400">&quot;Building exceptional digital experiences&quot;</span>
-                    </>
-                  )}
-                  {line.content === '};' && (
-                    <span className="text-yellow-400">{line.content}</span>
-                  )}
-                </span>
-              </motion.div>
-            ))}
-          </pre>
-        </div>
-      </div>
-      {/* Glow effect */}
-      <div className="absolute -inset-2 bg-gradient-to-r from-primary-500/20 to-cyan-500/20 rounded-xl blur-xl -z-10" />
     </motion.div>
   );
 }
@@ -224,17 +125,15 @@ export default function About() {
             <span className="gradient-text">Experiences</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            4+ years of experience building modern web applications with a
-            passion for clean code and scalable architecture.
+            Senior full-stack developer with strong experience in AI systems,
+            automation, and modern web apps — building platforms that are fast,
+            reliable, and ready to scale.
           </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Left Column - Code Block & About Text */}
+          {/* Left Column */}
           <div className="space-y-6">
-            {/* Animated Code Block */}
-            <CodeBlock />
-
             {/* About Text */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -248,20 +147,25 @@ export default function About() {
               </h3>
               <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
-                  I&apos;m a Senior Full Stack Developer with nearly{" "}
-                  <span className="text-white font-semibold">
-                    4+ years of professional experience
-                  </span>{" "}
-                  building modern web applications. I specialize in creating{" "}
-                  <span className="text-primary-300 font-medium">SaaS products</span> and{" "}
-                  <span className="text-primary-300 font-medium">high-traffic web apps</span>{" "}
-                  where reliability and performance matter.
+                  I&apos;m a senior full-stack developer with strong experience in{" "}
+                  <span className="text-primary-300 font-medium">
+                    AI systems, automation, and modern web apps
+                  </span>
+                  . I build fast, reliable platforms that solve real problems and are
+                  ready to scale.
                 </p>
                 <p>
-                  My approach combines clean, scalable architecture with a strong
-                  focus on performance and maintainability. I bring{" "}
-                  <span className="text-white font-medium">full-stack thinking</span> to every
-                  project.
+                  I focus on{" "}
+                  <span className="text-white font-medium">
+                    clean architecture, fast delivery, and real-world usability
+                  </span>
+                  . My goal is not just to ship features, but to create systems that
+                  bring measurable value to your business.
+                </p>
+                <p className="text-gray-400 text-sm">
+                  Whether you need to validate an idea, build an MVP, or scale an
+                  existing system, I bring a practical, results-driven approach to
+                  every project. Let&apos;s build something that works and scales.
                 </p>
               </div>
             </motion.div>
@@ -276,7 +180,7 @@ export default function About() {
             >
               <h3 className="text-xl font-semibold mb-4 text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-cyan-500" />
-                Key Achievements
+                I&apos;ve developed AI-driven products such as:
               </h3>
               <ul className="space-y-3">
                 {achievements.map((achievement, index) => (
@@ -302,6 +206,77 @@ export default function About() {
                 ))}
               </ul>
             </motion.div>
+
+            {/* What I can do for you */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="glass-card p-8"
+            >
+              <h3 className="text-xl font-semibold mb-4 text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary-500" />
+                What I can do for you
+              </h3>
+              <ul className="space-y-3 text-gray-400">
+                {[
+                  "Build full-stack SaaS apps using Next.js, React, and Node.js",
+                  "Develop AI pipelines using Python, LLM APIs, and automation tools",
+                  "Create AI agents to automate workflows and reduce manual work",
+                  "Design scalable backend systems and APIs",
+                  "Optimize performance and prepare systems for growth",
+                ].map((item, index) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.08 }}
+                    className="flex items-start gap-3"
+                  >
+                    <CheckCircle
+                      size={18}
+                      className="text-cyan-400 mt-1 flex-shrink-0"
+                    />
+                    <span>{item}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
+
+            {/* Featured products */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="glass-card p-8"
+            >
+              <h3 className="text-xl font-semibold mb-4 text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-cyan-500" />
+                I&apos;ve worked on products like
+              </h3>
+              <ul className="space-y-3">
+                {[
+                  { href: "https://roadsystem.io", label: "roadsystem.io", hint: "Geospatial platform" },
+                  { href: "https://upfirst.ai", label: "upfirst.ai", hint: "AI voice agent" },
+                  { href: "https://vidau.ai/", label: "vidau.ai", hint: "AI video generation platform" },
+                ].map(({ href, label, hint }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary-300 hover:text-cyan-300 font-medium underline-offset-2 hover:underline"
+                    >
+                      {label}
+                    </a>
+                    <span className="text-gray-500 text-sm"> — {hint}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
 
           {/* Right Column - Highlights Grid */}
@@ -320,7 +295,7 @@ export default function About() {
             >
               <div className="grid grid-cols-3 gap-4 text-center relative z-10">
                 {[
-                  { value: "4+", label: "Years Experience" },
+                  { value: "6+", label: "Years Experience" },
                   { value: "20+", label: "Projects Completed" },
                   { value: "100%", label: "Client Satisfaction" },
                 ].map((stat, index) => (
@@ -361,10 +336,10 @@ export default function About() {
         >
           <div className="grid md:grid-cols-4 gap-6 text-center relative z-10">
             {[
-              { label: "Clear Communication", value: "& Predictable Delivery" },
-              { label: "Clean, Documented", value: "Handoff-Ready Code" },
-              { label: "Comfortable with", value: "Existing Codebases" },
-              { label: "Long-term", value: "Collaboration Mindset" },
+              { label: "Clear communication", value: "Direct, predictable updates" },
+              { label: "Fast execution", value: "MVP to production-ready SaaS" },
+              { label: "Long-term reliability", value: "Systems built to scale" },
+              { label: "Practical approach", value: "Results over buzzwords" },
             ].map((item, index) => (
               <motion.div
                 key={index}

@@ -3,68 +3,60 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { ExternalLink, Github, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
-const projects = [
+type PortfolioProject = {
+  title: string;
+  role: string;
+  description: string;
+  technologies: string[];
+  features: string[];
+  gradient: string;
+  electricColor: string;
+  category: string;
+  liveUrl: string;
+  image?: string;
+};
+
+const projects: PortfolioProject[] = [
   {
-    title: "Brainwave",
-    role: "Front-End Developer",
+    title: "Roadsystem",
+    role: "Geospatial platform",
     description:
-      "A modern AI chatbot landing page showcasing the possibilities of AI chatting. Built with stunning animations, parallax effects, and a futuristic design featuring an interactive robot mascot.",
-    technologies: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-    features: ["AI Integration", "Modern UI", "Parallax Effects", "Responsive"],
-    gradient: "from-purple-500 to-violet-600",
+      "A geospatial and mapping platform for location-aware workflows — part of my work shipping production systems that combine data, APIs, and usable interfaces.",
+    technologies: ["Next.js", "Maps", "APIs", "Geospatial"],
+    features: ["Mapping", "Location data", "Scalable APIs", "Production"],
+    gradient: "from-emerald-500 to-teal-600",
+    electricColor: "#14b8a6",
+    category: "Geospatial",
+    liveUrl: "https://roadsystem.io",
+    image: "/projects/roadsystem-hero.png",
+  },
+  {
+    title: "Upfirst",
+    role: "AI voice agent",
+    description:
+      "An AI voice agent product — automation and conversational AI built for real customer interactions, integrated with modern web and AI stacks.",
+    technologies: ["AI Agents", "Voice", "LLM APIs", "Automation"],
+    features: ["Voice AI", "Agents", "Automation", "Integrations"],
+    gradient: "from-sky-500 to-blue-600",
+    electricColor: "#0ea5e9",
+    category: "AI SaaS",
+    liveUrl: "https://upfirst.ai",
+    image: "/projects/upfirst-hero.png",
+  },
+  {
+    title: "Vidau",
+    role: "AI video generation",
+    description:
+      "An AI video generation platform (script to automated video pipeline) — end-to-end tooling for media and marketing use cases.",
+    technologies: ["Python", "AI Pipelines", "Video", "Automation"],
+    features: ["Text-to-video", "Pipelines", "Media", "MVP → scale"],
+    gradient: "from-violet-500 to-purple-600",
     electricColor: "#a855f7",
-    image: "/projects/brainwave.png",
-    category: "Landing Page",
-  },
-  {
-    title: "CARZILLA",
-    role: "Full Stack Developer",
-    description:
-      "A luxury car investment platform where investors purchase vehicle shares and earn ROI upon sale. UAE-based fintech startup with real-time portfolio tracking and investment analytics.",
-    technologies: ["Next.js", "TypeScript", "Node.js", "MongoDB", "Stripe"],
-    features: ["Investment Platform", "Share Trading", "ROI Analytics", "Secure Payments"],
-    gradient: "from-orange-500 to-red-600",
-    electricColor: "#f97316",
-    image: "/projects/carzilla.png",
-    category: "Fintech",
-  },
-  {
-    title: "Thryvly",
-    role: "Full Stack Developer",
-    description:
-      "A personal wellness companion app featuring mood check-ins, AI-powered rituals, guided journaling, habit tracking, and audio library for meditation and relaxation.",
-    technologies: ["Next.js", "React", "Tailwind CSS", "AI Integration", "PostgreSQL"],
-    features: ["Mood Tracking", "AI Rituals", "Habit Building", "Audio Library"],
-    gradient: "from-cyan-500 to-blue-600",
-    electricColor: "#06b6d4",
-    image: "/projects/thryvly.png",
-    category: "Health & Wellness",
-  },
-  {
-    title: "Royal World Shipping",
-    role: "Full Stack Developer",
-    description:
-      "An automotive auction and dealership platform with ERP system integration, land transportation tracking, and multi-platform auction support including eBay and ADESA.",
-    technologies: ["Next.js", "React", "Node.js", "ERP Integration", "APIs"],
-    features: ["Auction System", "ERP Integration", "Transportation", "Multi-platform"],
-    gradient: "from-gray-600 to-gray-800",
-    electricColor: "#94a3b8",
-    image: "/projects/royalworld.png",
-    category: "E-commerce",
-  },
-  {
-    title: "Developer Portfolio",
-    role: "Front-End Developer",
-    description:
-      "A sleek developer portfolio showcasing dynamic web magic with Next.js. Features smooth animations, grid backgrounds, and a modern dark theme design.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    features: ["Modern Design", "Animations", "Responsive", "Dark Theme"],
-    gradient: "from-indigo-500 to-purple-600",
-    electricColor: "#6366f1",
-    image: "/projects/portfolio.png",
-    category: "Portfolio",
+    category: "Generative AI",
+    liveUrl: "https://vidau.ai/",
+    image: "/projects/vidau-hero.png",
   },
 ];
 
@@ -119,7 +111,7 @@ function ElectricBorderFilter() {
 }
 
 /* ─── Project Card ───────────────────────────────────────────────── */
-function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
+function ProjectCard({ project, index }: { project: PortfolioProject; index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const [isHovered, setIsHovered] = useState(false);
@@ -188,12 +180,19 @@ function ProjectCard({ project, index }: { project: (typeof projects)[0]; index:
       <div className="relative glass-card overflow-hidden h-full">
         {/* Project Image */}
         <div className="relative h-48 md:h-56 overflow-hidden">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover object-top transition-transform duration-700 group-hover:scale-110"
-          />
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              className="object-cover object-top transition-transform duration-700 group-hover:scale-110"
+            />
+          ) : (
+            <div
+              className={`absolute inset-0 bg-gradient-to-br ${project.gradient} transition-transform duration-700 group-hover:scale-105`}
+              aria-hidden
+            />
+          )}
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-dark-300 via-dark-300/50 to-transparent opacity-60" />
 
@@ -209,14 +208,17 @@ function ProjectCard({ project, index }: { project: (typeof projects)[0]; index:
 
           {/* Hover Overlay with View Button */}
           <motion.div className="absolute inset-0 bg-dark-300/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <motion.button
+            <motion.a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`px-6 py-3 bg-gradient-to-r ${project.gradient} rounded-xl text-white font-medium font-display flex items-center gap-2 shadow-lg`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              View Project
+              Visit site
               <ArrowUpRight size={18} />
-            </motion.button>
+            </motion.a>
           </motion.div>
         </div>
 
@@ -332,8 +334,8 @@ export default function Projects() {
             <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            A selection of projects that showcase my expertise in building
-            modern, scalable web applications with stunning user interfaces.
+            Live products I&apos;ve contributed to — geospatial, voice AI, and
+            AI video generation — from MVP ideas to scalable platforms.
           </p>
         </motion.div>
 
@@ -343,38 +345,6 @@ export default function Projects() {
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
-
-        {/* View More CTA */}
-        <motion.div
-          className="text-center mt-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-        >
-          <motion.a
-            href="https://github.com/tribusnojpavel-rgb"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-dark-100/50 border border-white/10 rounded-xl text-gray-400 hover:text-white hover:border-primary-500/50 transition-all duration-300 group relative overflow-hidden"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            {/* Hover background effect */}
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-cyan-500/10"
-              initial={{ x: "-100%" }}
-              whileHover={{ x: 0 }}
-              transition={{ duration: 0.3 }}
-            />
-            <Github size={22} className="relative z-10" />
-            <span className="relative z-10 font-medium font-display">View More on GitHub</span>
-            <ExternalLink
-              size={18}
-              className="relative z-10 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-            />
-          </motion.a>
-        </motion.div>
       </div>
     </section>
   );
